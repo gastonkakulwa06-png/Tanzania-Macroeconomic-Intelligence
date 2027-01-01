@@ -33,6 +33,7 @@ Thumbs.db
 # Economic datasets and generated replay artifacts
 data/raw/
 data/processed/
+data/external/
 reports/figures/
 *.tmp
 *.log
