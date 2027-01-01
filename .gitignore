@@ -1,0 +1,38 @@
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebook and tool state
+.ipynb_checkpoints/
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# OS and editor state
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Economic datasets and generated replay artifacts
+data/raw/
+data/processed/
+reports/figures/
+*.tmp
+*.log

@@ -1,0 +1,27 @@
+# Normalize detected text files to LF in the repository and working tree.
+* text=auto eol=lf
+
+# Explicit text formats used by this project.
+*.py text eol=lf
+*.ipynb text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.xml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+
+# Known binary formats: do not apply text conversion.
+*.xls binary -eol
+*.xlsx binary -eol
+*.png binary -eol
+*.jpg binary -eol
+*.jpeg binary -eol
+*.gif binary -eol
+*.pdf binary -eol
+*.zip binary -eol

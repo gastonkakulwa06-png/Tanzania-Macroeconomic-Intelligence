@@ -1,0 +1,16 @@
+{
+  "message": "Synthetic response testing retention of a date validation issue",
+  "TbillData": [
+    ["", "91 Days", "182 Days", "364 Days"],
+    ["Maturity Date", "04/02/2030", "12/31/2029", "01/01/2031"],
+    ["Number of Bids", 2, 3, 4],
+    ["Successful Bids", 2, 3, 4],
+    ["Highest Bid/100", "99.1000", "98.2000", "96.5000"],
+    ["Lowest Bid/100", "99.0000", "98.0000", "96.0000"],
+    ["Weighted Average Price", "99.0500", "98.1000", "96.2500"],
+    ["Weighted Average Yield", "3.8000", "3.9000", "4.0000"],
+    ["Amount Offered", "2000", "3000", "4000"],
+    ["Amount Tendered", "2400", "3600", "4800"],
+    ["Successful Amount", "1800", "2700", "3600"]
+  ]
+}
