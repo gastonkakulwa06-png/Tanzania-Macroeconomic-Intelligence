@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from econ.backtest import backtest, forecast, score  # noqa: E402
+from econ.backtest import backtest, forecast, forecast_all, score  # noqa: E402
 from econ.data import DATA_DIR, collect, monthly_series, write_table  # noqa: E402
 
 # target: (extra series used by VAR/XGBoost, minimum training months)
@@ -39,7 +39,7 @@ def main() -> None:
     observations = collect(args.data_dir)
     write_table(db, "observations", observations)
 
-    all_results, all_scores, all_forecasts = [], [], []
+    all_results, all_scores, all_forecasts, every = [], [], [], []
     for target, (extras, min_train) in TARGETS.items():
         if monthly_series(observations, target).notna().sum() < min_train + 24:
             print(f"Skipped {target}: not enough history")
@@ -48,6 +48,7 @@ def main() -> None:
         frame = model_frame(observations, target, extras)
         results = backtest(frame, min_train)
         scores = score(results)
+        every.append(forecast_all(frame, results).assign(target=target))
         for table, bucket in ((results, all_results), (scores, all_scores),
                               (forecast(frame, results, scores), all_forecasts)):
             bucket.append(table.assign(target=target))
@@ -59,6 +60,7 @@ def main() -> None:
     write_table(db, "backtest", pd.concat(all_results, ignore_index=True))
     write_table(db, "scores", scores)
     write_table(db, "forecasts", forecasts)
+    write_table(db, "all_forecasts", pd.concat(every, ignore_index=True))
     write_table(db, "run", pd.DataFrame([{"built_utc": datetime.now(timezone.utc).isoformat()}]))
 
     columns = ["target", "horizon", "model", "holdout_mae", "holdout_vs_naive", "all_vs_naive", "dm_p_all", "n_holdout"]

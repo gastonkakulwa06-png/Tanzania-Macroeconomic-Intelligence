@@ -114,3 +114,21 @@ def forecast(frame: pd.DataFrame, results: pd.DataFrame, scores: pd.DataFrame) -
             "low_80": point - width, "high_80": point + width,
         })
     return pd.DataFrame(rows)
+
+
+def forecast_all(frame: pd.DataFrame, results: pd.DataFrame) -> pd.DataFrame:
+    """Every model's forecast with its own empirical 80% range, for comparison."""
+    filled, _ = prepare(frame)
+    rows = []
+    for name in results["model"].unique():
+        path = MODELS[name](filled, MAX_HORIZON)
+        for h in range(1, MAX_HORIZON + 1):
+            past = results[(results["model"] == name) & (results["horizon"] == h)]
+            if past.empty:
+                continue
+            width = float(np.quantile((past["actual"] - past["forecast"]).abs(), 0.8))
+            point = float(path[h - 1])
+            rows.append({"date": filled.index[-1] + pd.DateOffset(months=h), "horizon": h,
+                         "model": name, "forecast": point,
+                         "low_80": point - width, "high_80": point + width})
+    return pd.DataFrame(rows)
