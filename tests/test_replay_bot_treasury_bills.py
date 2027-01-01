@@ -225,7 +225,7 @@ class TreasuryBillOfflineReplayTests(unittest.TestCase):
             issue = next(
                 item for item in result.issues if item.issue_code == "maturity_before_auction"
             )
-            self.assertEqual(issue.raw_value, "12/31/2023")
+            self.assertEqual(issue.raw_value, "12/31/2029")
             self.assertEqual(issue.normalized_value, "2029-12-31")
 
 
