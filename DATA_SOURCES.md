@@ -23,3 +23,10 @@ The treasury-bill test fixtures in this repository are synthetic examples for pa
 ## Source integrity
 
 Do not edit the downloaded raw files to resolve anomalies. The pipeline preserves source values and reports validation issues so a reviewer can distinguish source content from processing behavior.
+## Expected local input paths
+
+The CPI scripts currently expect the NBS workbook at `data/raw/en-1796790685-CPI Summary_112026.xls`. Download the corresponding official workbook and place it there unchanged. Historical inspection and audit scripts use this same fixed path.
+
+Run `python src/extract_cpi.py` and `python src/build_cpi_master.py` to generate CPI outputs. The EDA notebooks and notebook builder expect `data/processed/tanzania_cpi_master.csv`, so build the master first. The validation notebook builder also reads the workbook above and the generated master file.
+
+Treasury bill ingestion/replay defaults expect the archived index and responses under `data/raw/bot/treasury_bills/` and the canonical CSV under `data/processed/`. The replay CLI accepts explicit paths. Test replay workflows create temporary archives using only the synthetic fixtures in `tests/fixtures/`.
